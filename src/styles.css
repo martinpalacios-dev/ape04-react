@@ -652,3 +652,16 @@ code, pre { font-family: var(--mono); }
 .maestro .barra .buscador { flex: 1 1 240px; min-width: 0; }
 .maestro .barra .buscador input { min-width: 0; width: 100%; }
 @media (max-width: 719px) { .tabla thead { left: 0; top: 0; } .maestro .barra > .btn { flex: 1 1 auto; } }
+
+/* fix: barras del Resumen legibles en tarjetas angostas (consulta por contenedor) */
+.rejilla-resumen > .tarjeta { container-type: inline-size; }
+@container (max-width: 420px) {
+  .grafico li { grid-template-columns: 1fr auto; gap: .35rem .6rem; }
+  .grafico-pista { grid-column: 1 / -1; order: 3; height: 12px; }
+}
+/* fix: los 4 indicadores quedan 4 / 2 / 1 por fila, sin uno huérfano; el monto se ajusta al ancho de su tarjeta */
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
+.kpi { container-type: inline-size; }
+.kpi-valor { font-size: clamp(1.35rem, 12cqi, 2.2rem); overflow-wrap: anywhere; }
