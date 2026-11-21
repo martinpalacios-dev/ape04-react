@@ -575,7 +575,7 @@ code, pre { font-family: var(--mono); }
 .ficha dd { margin: 0; font-weight: 600; word-break: break-word; }
 .ficha a { color: var(--acento); }
 
-@media (min-width: 1080px) {
+@media (min-width: 1280px) {
   .maestro-detalle.con-detalle { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); }
   .capa-detalle { display: none; }
   .panel-detalle { position: sticky; top: 84px; inset: auto; max-height: calc(100dvh - 110px); border-radius: var(--radio); padding-bottom: clamp(16px, 3vw, 24px); box-shadow: var(--sombra); }
@@ -597,7 +597,7 @@ code, pre { font-family: var(--mono); }
 .tabla tbody tr:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
 .fila-esqueleto td { cursor: default; }
 
-@media (max-width: 719px) {
+@media (max-width: 799px) {
   .tabla-contenedor { max-height: none; border: 0; overflow: visible; }
   .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tabla, .tabla tbody { display: block; }
@@ -651,7 +651,7 @@ code, pre { font-family: var(--mono); }
 }
 .maestro .barra .buscador { flex: 1 1 240px; min-width: 0; }
 .maestro .barra .buscador input { min-width: 0; width: 100%; }
-@media (max-width: 719px) { .tabla thead { left: 0; top: 0; } .maestro .barra > .btn { flex: 1 1 auto; } }
+@media (max-width: 799px) { .tabla thead { left: 0; top: 0; } .maestro .barra > .btn { flex: 1 1 auto; } }
 
 /* fix: barras del Resumen legibles en tarjetas angostas (consulta por contenedor) */
 .rejilla-resumen > .tarjeta { container-type: inline-size; }
@@ -665,3 +665,21 @@ code, pre { font-family: var(--mono); }
 @media (max-width: 479px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
 .kpi { container-type: inline-size; }
 .kpi-valor { font-size: clamp(1.35rem, 12cqi, 2.2rem); overflow-wrap: anywhere; }
+
+/* fix: con el panel de detalle abierto la tabla cabe sin desplazamiento horizontal:
+   se oculta la columna que el panel ya muestra y los textos largos pasan a dos líneas */
+@media (min-width: 1280px) {
+  .con-detalle .tabla [data-col="notificacion"],
+  .con-detalle .tabla [data-col="color"],
+  .con-detalle .tabla [data-col="anio"] { display: none; }
+  .con-detalle .tabla td[data-col="vehiculoId"],
+  .con-detalle .tabla td[data-col="compradorId"],
+  .con-detalle .tabla td[data-col="fechaUTC"] { white-space: normal; min-width: 8rem; }
+  .con-detalle .tabla th, .con-detalle .tabla td { padding-left: .6rem; padding-right: .6rem; }
+}
+/* entre 720 y 1279 px la tabla de ventas se compacta para caber sin desplazamiento */
+@media (min-width: 800px) and (max-width: 1279px) {
+  .tabla [data-col="notificacion"] { display: none; }
+  .tabla td[data-col="vehiculoId"], .tabla td[data-col="compradorId"], .tabla td[data-col="fechaUTC"] { white-space: normal; min-width: 7.5rem; }
+  .tabla th, .tabla td { padding-left: .55rem; padding-right: .55rem; }
+}

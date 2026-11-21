@@ -17,7 +17,7 @@ export function Tabla({ etiqueta, columnas, filas, clave, orden, alOrdenar, alAb
               const activa = orden?.campo === c.campo;
               const dir = activa ? orden.dir : null;
               return (
-                <th key={c.campo} scope="col" className={c.alinear === 'derecha' ? 'a-derecha' : undefined}
+                <th key={c.campo} data-col={c.campo} scope="col" className={c.alinear === 'derecha' ? 'a-derecha' : undefined}
                   aria-sort={c.ordenable ? (dir === 'asc' ? 'ascending' : dir === 'desc' ? 'descending' : 'none') : undefined}>
                   {c.ordenable ? (
                     <button type="button" className="th-boton" onClick={() => alOrdenar(c.campo)}>
@@ -39,7 +39,7 @@ export function Tabla({ etiqueta, columnas, filas, clave, orden, alOrdenar, alAb
                 onClick={() => alAbrir(f)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alAbrir(f); } }}>
                 {columnas.map((c) => (
-                  <td key={c.campo} data-etiqueta={c.titulo} className={c.alinear === 'derecha' ? 'a-derecha' : undefined}>
+                  <td key={c.campo} data-col={c.campo} data-etiqueta={c.titulo} className={c.alinear === 'derecha' ? 'a-derecha' : undefined}>
                     {c.render ? c.render(f) : f[c.campo]}
                   </td>
                 ))}
