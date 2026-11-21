@@ -683,3 +683,9 @@ code, pre { font-family: var(--mono); }
   .tabla td[data-col="vehiculoId"], .tabla td[data-col="compradorId"], .tabla td[data-col="fechaUTC"] { white-space: normal; min-width: 7.5rem; }
   .tabla th, .tabla td { padding-left: .55rem; padding-right: .55rem; }
 }
+
+/* fix: en pantallas angostas los filtros de estado pasan a varias líneas (todos visibles, sin deslizar) */
+@media (max-width: 799px) {
+  .chips { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; }
+  .chip { flex: 1 1 auto; justify-content: center; }
+}
